@@ -125,4 +125,24 @@
     hr.replaceWith(svg);
     draw(svg, 2, 0.8);
   });
+
+  // ---------- way back for visitors who came from fiskars.html ----------
+  // everyone else never sees this. The referrer covers links opened in a new tab.
+  let fromFiskars = false;
+  try {
+    if (document.referrer.startsWith(location.origin) && /\/fiskars(\.html)?$/.test(new URL(document.referrer).pathname)) {
+      sessionStorage.setItem("from-fiskars", "1");
+    }
+    fromFiskars = sessionStorage.getItem("from-fiskars") === "1";
+  } catch (e) { /* storage blocked: no link */ }
+
+  if (fromFiskars && !document.body.classList.contains("fiskars")) {
+    const back = document.createElement("a");
+    back.href = new URL("fiskars.html", document.querySelector('script[src*="pencil.js"]').src);
+    back.textContent = "← back to the Fiskars FORGE projects";
+    back.style.cssText = "position:fixed;top:10px;right:12px;z-index:10;padding:.25rem .7rem;" +
+      "font-size:1.1rem;background:var(--paper);border:1px solid var(--graphite-light);" +
+      "border-radius:3px 8px 4px 9px / 9px 3px 8px 4px";
+    document.body.appendChild(back);
+  }
 })();
