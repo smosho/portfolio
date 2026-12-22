@@ -9,12 +9,12 @@ html { scroll-behavior: smooth; }
 .fiskars a:focus-visible { outline: 2px solid var(--graphite); outline-offset: 4px; }
 
 /* ---------- opening map: a bit shorter than the screen, so 1 / 3 shows below ---------- */
-.fiskars .hero { height: 84vh; height: 84svh; min-height: 500px; max-height: 760px; }
+.fiskars .hero { height: 80vh; height: 80svh; min-height: 480px; max-height: 700px; }
 .fiskars #name {
   position: absolute;
   left: 50%;
-  top: 52%;
-  transform: translate(-50%, -50%);
+  top: 17%;
+  transform: translateX(-50%);
   text-align: center;
 }
 .fiskars #name h1 { position: static; transform: none; font-size: clamp(2.8rem, 6vw, 4.2rem); }
@@ -22,9 +22,9 @@ html { scroll-behavior: smooth; }
 /* a symmetrical map: every label is centred on its position */
 .fiskars .cat { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; text-align: center; translate: -50% 0; }
 .fiskars .cat span { display: block; font-size: 1.1rem; color: var(--graphite-light); }
-#map-listki   { left: 24%; top: 15%; }
-#map-clock    { left: 76%; top: 15%; }
-#map-printing { left: 50%; bottom: 9%; }
+#map-listki   { left: 20%; top: 68%; }
+#map-clock    { left: 50%; top: 68%; }
+#map-printing { left: 80%; top: 68%; }
 .print-lines { display: none; }
 
 /* ---------- where am I ---------- */
@@ -136,9 +136,10 @@ html { scroll-behavior: smooth; }
 @media (max-width: 600px) {
   .fiskars #name { width: 100%; padding: 0 1.5rem; }
   .fiskars #name .subtitle { font-size: 1.2rem; }
-  #map-listki   { left: 24%; top: 14%; }
-  #map-clock    { left: 76%; top: 14%; }
-  #map-printing { left: 50%; bottom: 8%; }
+  /* three titles don't fit side by side: the middle one hangs lower */
+  #map-listki   { left: 21%; top: 54%; }
+  #map-clock    { left: 50%; top: 80%; }
+  #map-printing { left: 79%; top: 54%; width: 8rem; white-space: normal; }
 
   /* the bar shows 1 2 3 and only the current project's name */
   .where ol { gap: .2rem; }
@@ -175,12 +176,12 @@ html { scroll-behavior: smooth; }
   .connectors { display: none; }
   .print-lines { display: block; position: absolute; inset: 0; width: 178mm; height: 255mm; }
   .print-lines path { fill: none; stroke: var(--graphite); stroke-width: .3; stroke-linecap: round; }
-  .fiskars #name { top: 122mm; width: auto; padding: 0; }
+  .fiskars #name { top: 62mm; width: auto; padding: 0; }
   .fiskars #name h1 { font-size: 46pt; }
   .fiskars .cat { font-size: 21pt; }
-  #map-listki   { left: 42mm; top: 44mm; }
-  #map-clock    { left: 136mm; top: 44mm; }
-  #map-printing { left: 89mm; top: 186mm; bottom: auto; }
+  #map-listki   { left: 28mm; top: 146mm; }
+  #map-clock    { left: 89mm; top: 146mm; }
+  #map-printing { left: 150mm; top: 146mm; width: 40mm; white-space: normal; }
 
   .fiskars main { max-width: none; padding: 0; }
   .chapter { break-before: page; padding: 0; }
