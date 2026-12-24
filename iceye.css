@@ -167,11 +167,11 @@ html { scroll-behavior: smooth; }
 .chart th, .chart td { font-weight: 400; text-align: right; padding: .25rem .8rem; border-bottom: 1px solid rgba(63, 63, 63, .15); }
 .chart .points .off { color: var(--miss); }
 
-#xrd { margin-top: 3.5rem; }
-#xrd .trace { fill: none; stroke: #2b2b2b; stroke-width: 1; stroke-linejoin: round; }
-#xrd .peak { stroke: var(--miss); stroke-width: 1.2; }
-#xrd .peak-name { fill: var(--miss); font-size: 14px; }
-.iceye #xrd .credits { margin-top: .5rem; font-family: "Poiret One", sans-serif; letter-spacing: .02em; }
+#ftir .trace { fill: none; stroke: #2b2b2b; stroke-width: 1.3; stroke-linejoin: round; }
+#ftir .band { fill: #3f3f3f; opacity: .09; }
+#ftir .peak { stroke: var(--miss); stroke-width: 1.3; opacity: .6; }
+#ftir .red { fill: var(--miss); }
+#ftir .name { font-size: 14px; }
 
 /* the shared script can add a fixed link to another page; it has no place here */
 .iceye > a[style*="fixed"] { display: none !important; }
@@ -198,7 +198,7 @@ html { scroll-behavior: smooth; }
 .more .small { margin: 1rem 0 1.8rem; color: var(--graphite-light); font-size: 1.1rem; }
 
 /* ---------- type: Poiret One for titles, Helvetica in two sizes for everything you read ---------- */
-.iceye .cat span, .where, .chapter .count, .chapter figcaption, .iceye .credits, .iceye #xrd .credits, .site-link span, .more .small {
+.iceye .cat span, .where, .chapter .count, .chapter figcaption, .iceye .credits, .site-link span, .more .small {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 400;
   font-size: .9375rem;
@@ -286,6 +286,7 @@ html { scroll-behavior: smooth; }
   .iceye .text p { font-size: 11pt; line-height: 1.5; orphans: 3; widows: 3; }
   .chapter .poster img { max-width: 105mm; }
   .chapter .chart { max-width: 135mm; margin-left: auto; margin-right: auto; }
+  #ftir { max-width: 150mm; break-before: page; }
   .controls fieldset, .chart details { display: none; }
   .controls { justify-content: center; }
   .more { break-inside: avoid; margin-bottom: 0; }
