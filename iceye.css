@@ -1,0 +1,263 @@
+/* Only for iceye.html. Loaded after style.css. */
+
+.iceye {
+  --graphite-light: #6c6c68;   /* a bit darker than on the other pages, easier to read */
+  font-size: 1.25rem;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.iceye a:focus-visible { outline: 2px solid var(--graphite); outline-offset: 4px; }
+
+/* ---------- opening map: a bit shorter than the screen, so 1 / 3 shows below ---------- */
+.iceye .hero { height: 80vh; height: 80svh; min-height: 480px; max-height: 700px; }
+.iceye #name {
+  position: absolute;
+  left: 50%;
+  top: 17%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.iceye #name h1 { position: static; transform: none; font-size: clamp(2.8rem, 6vw, 4.2rem); }
+.iceye #name .subtitle { margin: .6rem auto 0; max-width: 21rem; line-height: 1.3; text-wrap: balance; }
+/* a symmetrical map: every label is centred on its position */
+.iceye .cat { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; text-align: center; translate: -50% 0; }
+.iceye .cat span { display: block; font-size: 1.1rem; color: var(--graphite-light); }
+#map-type   { left: 20%; top: 68%; }
+#map-data    { left: 50%; top: 68%; }
+#map-site { left: 80%; top: 68%; }
+.print-lines { display: none; }
+
+/* ---------- where am I ---------- */
+.where {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  transform: translateZ(0);   /* own layer, so it never disappears while scrolling */
+  background: var(--paper);
+  border-bottom: 1px solid rgba(63, 63, 63, .25);
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+.where > div {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.where ol { display: flex; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
+.where a { display: block; padding: .8rem 0; color: var(--graphite-light); }
+.where a:hover, .where .who { color: var(--graphite); }
+.where b { font-weight: 400; }
+.where [aria-current] { color: #1f1f1f; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.where [aria-current] b { font-weight: 700; }
+.progress {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--graphite);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------- the three projects: one centred column, everything the same width ---------- */
+.iceye main { max-width: 45rem; padding: 0 1.5rem; }
+.chapter { padding: 4.5rem 0 3rem; }
+.chapter .count, .chapter h2, .chapter .subtitle, .chapter figcaption, .site-link, .chapter h3, .credits { text-align: center; }
+.chapter .count { margin: 0; color: var(--graphite-light); font-size: 1.1rem; }
+.chapter h2 {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: .3rem 0 0;
+}
+.chapter .subtitle { margin: .7rem 0 0; text-wrap: balance; }
+
+.iceye .text { margin-top: 1.8rem; max-width: none; }
+.iceye .text p {
+  color: #2b2b2b;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  letter-spacing: .005em;
+  margin: 0 0 1.1em;
+}
+
+.chapter figure { margin: 0; }
+.chapter figure.wide { margin-top: 1.8rem; }
+.chapter img { display: block; width: 100%; height: auto; }
+.chapter figcaption { color: var(--graphite-light); font-size: 1.1rem; line-height: 1.3; margin-top: .5rem; text-wrap: balance; }
+.chapter .frame {
+  padding: 8px;
+  border: 1.5px solid var(--graphite);
+  border-radius: 3px 8px 4px 9px / 9px 3px 8px 4px;
+}
+
+.chapter h3 { font-weight: 400; font-size: 1.45rem; line-height: 1.2; margin: 2.6rem 0 0; text-wrap: balance; }
+.chapter h3 + .text { margin-top: .9rem; }
+.chapter h3 + figure.wide { margin-top: 1.1rem; }
+.sym { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; font-size: .9em; letter-spacing: 0; }
+.chapter .steps img { aspect-ratio: 2.3; object-fit: cover; object-position: 50% 45%; }   /* trims the empty space above and below */
+.chapter .poster img { max-width: 27rem; margin: 0 auto; }
+.iceye .credits { color: var(--graphite-light); font-size: 1.05rem; line-height: 1.35; margin: 1.4rem auto 0; max-width: 36rem; text-wrap: balance; }
+
+.site-link { margin: 1rem 0 0; color: var(--graphite-light); font-size: 1.1rem; }
+.site-link a { color: var(--graphite); font-size: 1.4rem; }
+.site-link span { display: block; margin-top: .3rem; }
+#listki-website .text:not(h3 + .text) p { text-align: center; }
+
+/* desktop and phone side by side, at the same height */
+.screens { display: grid; gap: 1.8rem; margin-top: 2rem; }
+.screens div { display: grid; grid-template-columns: 1.6fr .5fr; gap: .8rem; }
+.screens img { border: 1px solid rgba(63, 63, 63, .35); }
+
+/* ---------- the chart ---------- */
+.chart { --miss: #b23f27; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0; }
+.chart h3 { font-family: "Poiret One", sans-serif; letter-spacing: .02em; margin: 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin-top: 1.1rem; }
+.controls fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: .4rem; }
+.controls legend { font-size: .9rem; color: var(--graphite-light); padding: 0; margin-bottom: .3rem; }
+.controls label { position: relative; cursor: pointer; }
+.controls input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.controls label span {
+  display: block; min-width: 3.2rem; padding: .55rem .6rem; text-align: center; font-size: 1rem; line-height: 1.3;
+  border: 1.5px solid rgba(63, 63, 63, .4); border-radius: 3px 8px 4px 9px / 9px 3px 8px 4px;
+}
+.controls label:hover span { border-color: var(--graphite); }
+.controls input:checked + span { background: var(--graphite); border-color: var(--graphite); color: var(--paper); }
+.controls input:focus-visible + span { outline: 2px solid var(--graphite); outline-offset: 3px; }
+.numbers { display: flex; gap: 1.8rem; }
+.numbers p { margin: 0; font-size: .95rem; line-height: 1.35; }
+.numbers b { display: block; font-size: 1.7rem; font-weight: 400; line-height: 1.15; }
+.numbers span { display: block; color: var(--graphite-light); min-height: 1.35em; }
+.plot { position: relative; margin-top: .8rem; }
+.plot svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.plot svg path { filter: none; }
+.plot text { font-size: 13px; fill: #5c5c58; }
+.plot .name { font-size: 15px; }
+.plot .grid { stroke: rgba(63, 63, 63, .13); }
+.plot .axis { stroke: rgba(63, 63, 63, .5); }
+.plot .series { cursor: pointer; }
+.plot .series .hit { stroke: transparent; stroke-width: 22; fill: none; }
+.plot .series .fit { fill: none; stroke: #b9b6ad; stroke-width: 1.5; }
+.plot .series circle { fill: #c9c6bd; }
+.plot .series.on .fit { stroke: #2b2b2b; stroke-width: 2.2; }
+.plot .series.on circle { fill: #2b2b2b; stroke: var(--paper); stroke-width: 1.5; }
+.plot .series.on .name { fill: #1f1f1f; font-weight: 700; }
+.plot .miss { fill: none; stroke: var(--miss); stroke-width: 1.8; }
+.plot .gap { stroke: var(--miss); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.plot .callout { fill: var(--miss); font-size: 14px; }
+.plot .cursor { fill: none; stroke: #2b2b2b; stroke-width: 1.5; }
+.tip {
+  position: absolute; pointer-events: none; background: var(--paper); border: 1px solid rgba(63, 63, 63, .5);
+  padding: .4rem .6rem; font-size: .85rem; line-height: 1.4; white-space: nowrap; color: #2b2b2b;
+}
+.tip b { font-weight: 700; }
+.key { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.6rem; margin: .6rem 0 0; font-size: .9rem; line-height: 1.4; color: #5c5c58; }
+.key span::before { content: ""; display: inline-block; vertical-align: middle; margin-right: .5rem; }
+.k-dot::before { width: 8px; height: 8px; border-radius: 50%; background: #2b2b2b; }
+.k-line::before { width: 22px; height: 2px; background: #2b2b2b; }
+.k-miss::before { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--miss); }
+.chart figcaption { font-family: "Poiret One", sans-serif; letter-spacing: .02em; margin-top: .9rem; }
+.chart details { margin-top: .9rem; font-size: .9rem; line-height: 1.4; text-align: center; }
+.chart summary { cursor: pointer; display: inline-block; padding: .4rem; color: var(--graphite); text-decoration: underline; text-underline-offset: 4px; }
+.chart table { border-collapse: collapse; margin: .8rem auto 0; font-variant-numeric: tabular-nums; }
+.chart caption { padding-bottom: .3rem; color: #5c5c58; }
+.chart th, .chart td { font-weight: 400; text-align: right; padding: .25rem .8rem; border-bottom: 1px solid rgba(63, 63, 63, .15); }
+.chart .points .off { color: var(--miss); }
+
+#xrd { margin-top: 3.5rem; }
+#xrd .trace { fill: none; stroke: #2b2b2b; stroke-width: 1; stroke-linejoin: round; }
+#xrd .peak { stroke: var(--miss); stroke-width: 1.2; }
+#xrd .peak-name { fill: var(--miss); font-size: 14px; }
+.iceye #xrd .credits { margin-top: .5rem; font-family: "Poiret One", sans-serif; letter-spacing: .02em; }
+
+/* the shared script can add a fixed link to another page; it has no place here */
+.iceye > a[style*="fixed"] { display: none !important; }
+
+/* ---------- the end and the rest of the portfolio, in one box ---------- */
+.more {
+  width: calc(100% - 3rem);
+  max-width: 42rem;
+  margin: 2rem auto 5rem;
+  padding: 2.4rem 1.5rem 2.6rem;
+  text-align: center;
+  background: rgba(63, 63, 63, .07);
+  border: 1.5px solid var(--graphite);
+  border-radius: 3px 8px 4px 9px / 9px 3px 8px 4px;
+}
+.more p { margin: 0; font-size: 1.3rem; text-wrap: balance; }
+.more h2 { font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 400; line-height: 1.1; margin: .5rem 0 1.5rem; text-wrap: balance; }
+.more nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.more nav a {
+  padding: .6rem 1.3rem; font-size: 1.45rem; line-height: 1.3; background: var(--paper);
+  border: 1.5px solid var(--graphite); border-radius: 3px 8px 4px 9px / 9px 3px 8px 4px;
+}
+.more nav a:hover { background: var(--graphite); color: var(--paper); }
+.more .small { margin: 1rem 0 1.8rem; color: var(--graphite-light); font-size: 1.1rem; }
+
+/* ---------- phones ---------- */
+
+@media screen and (max-width: 760px) {
+  /* three titles don't fit side by side: the middle one hangs lower */
+  #map-type   { left: 21%; top: 54%; width: 8.4rem; white-space: normal; }
+  #map-data    { left: 50%; top: 80%; }
+  #map-site { left: 79%; top: 54%; width: 8.4rem; white-space: normal; }
+}
+@media (max-width: 600px) {
+  .iceye #name { width: 100%; padding: 0 1.5rem; }
+  .iceye #name .subtitle { font-size: 1.2rem; }
+  /* the bar shows 1 2 3 and only the current project's name */
+  .where ol { gap: .2rem; }
+  .where a { white-space: nowrap; }
+  .where li a { padding: .75rem .8rem; }
+  .where li:last-child a { padding-right: 0; }
+  .where .who { font-size: 0; padding: .55rem .9rem .55rem 0; }
+  .where .who::before { content: "\2191"; font-size: 1.4rem; }
+  .where li a:not([aria-current]) span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
+  .chapter { padding: 4rem 0 2rem; }
+  .chapter .subtitle { line-height: 1.3; }
+  .screens div { gap: .5rem; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .controls label { flex: 1; }
+  .controls label span { min-width: 0; }
+  .numbers { gap: 1rem; }
+  .numbers p { flex: 1; }
+  .more { padding: 2rem 1rem 2.2rem; }
+}
+
+/* ---------- save as PDF ---------- */
+@media print {
+  @page { size: A4; margin: 16mm; }
+  html { font-size: 11.5pt; }
+  body.iceye { background: none; }
+  .iceye svg path { filter: none; }
+  .where { display: none; }
+
+  .iceye .hero { width: 178mm; height: 255mm; min-height: 0; max-height: none; margin: 0 auto; }
+  .connectors { display: none; }
+  .print-lines { display: block; position: absolute; inset: 0; width: 178mm; height: 255mm; }
+  .print-lines path { fill: none; stroke: var(--graphite); stroke-width: .3; stroke-linecap: round; }
+  .iceye #name { top: 62mm; width: auto; padding: 0; }
+  .iceye #name h1 { font-size: 46pt; }
+  .iceye .cat { font-size: 21pt; }
+  #map-type   { left: 28mm; top: 146mm; width: 44mm; white-space: normal; }
+  #map-data    { left: 89mm; top: 146mm; }
+  #map-site { left: 150mm; top: 146mm; width: 40mm; white-space: normal; }
+
+  .iceye main { max-width: none; padding: 0; }
+  .chapter { break-before: page; padding: 0; }
+  .chapter figure, .text p, .credits { break-inside: avoid; }
+  .chapter h2, .chapter h3, .chapter .subtitle, .count { break-after: avoid; }
+  .iceye .text { margin-top: 1.4rem; }
+  .iceye .text p { font-size: 11pt; line-height: 1.5; orphans: 3; widows: 3; }
+  .chapter .poster img { max-width: 105mm; }
+  .chapter .chart { max-width: 135mm; margin-left: auto; margin-right: auto; }
+  .controls fieldset, .chart details { display: none; }
+  .controls { justify-content: center; }
+  .more { break-inside: avoid; margin-bottom: 0; }
+}
