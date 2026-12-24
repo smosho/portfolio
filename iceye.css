@@ -1,7 +1,7 @@
 /* Only for iceye.html. Loaded after style.css. */
 
 .iceye {
-  --graphite-light: #6c6c68;   /* a bit darker than on the other pages, easier to read */
+  --graphite-light: #575753;   /* darker than on the other pages, easier to read */
   font-size: 1.25rem;
 }
 html { scroll-behavior: smooth; }
@@ -9,7 +9,7 @@ html { scroll-behavior: smooth; }
 .iceye a:focus-visible { outline: 2px solid var(--graphite); outline-offset: 4px; }
 
 /* ---------- opening map: a bit shorter than the screen, so 1 / 3 shows below ---------- */
-.iceye .hero { height: 80vh; height: 80svh; min-height: 480px; max-height: 700px; }
+.iceye .hero { height: 70vh; height: 70svh; min-height: 480px; max-height: 600px; }
 .iceye #name {
   position: absolute;
   left: 50%;
@@ -18,13 +18,13 @@ html { scroll-behavior: smooth; }
   text-align: center;
 }
 .iceye #name h1 { position: static; transform: none; font-size: clamp(2.8rem, 6vw, 4.2rem); }
-.iceye #name .subtitle { margin: .6rem auto 0; max-width: 21rem; line-height: 1.3; text-wrap: balance; }
+.iceye #name .subtitle { margin: .6rem auto 0; max-width: 24rem; font-size: 1.45rem; line-height: 1.25; text-wrap: balance; }
 /* a symmetrical map: every label is centred on its position */
 .iceye .cat { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; text-align: center; translate: -50% 0; }
 .iceye .cat span { display: block; font-size: 1.1rem; color: var(--graphite-light); }
-#map-type   { left: 20%; top: 68%; }
-#map-data    { left: 50%; top: 68%; }
-#map-site { left: 80%; top: 68%; }
+#map-type   { left: 23%; top: 70%; width: 12rem; white-space: normal; }
+#map-data    { left: 50%; top: 70%; }
+#map-site { left: 77%; top: 70%; }
 .print-lines { display: none; }
 
 /* ---------- where am I ---------- */
@@ -197,9 +197,33 @@ html { scroll-behavior: smooth; }
 .more nav a:hover { background: var(--graphite); color: var(--paper); }
 .more .small { margin: 1rem 0 1.8rem; color: var(--graphite-light); font-size: 1.1rem; }
 
+/* ---------- type: Poiret One for titles, Helvetica in two sizes for everything you read ---------- */
+.iceye .cat span, .where, .chapter .count, .chapter figcaption, .iceye .credits, .iceye #xrd .credits, .site-link span, .more .small {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: .9375rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+.iceye .cat span { margin-top: .25rem; text-wrap: balance; }
+.chapter .subtitle { font-size: 1.45rem; line-height: 1.25; }
+.chapter figcaption .sym { font-size: 1em; font-weight: 400; }
+.chapter figcaption { max-width: 31rem; margin-left: auto; margin-right: auto; }
+
+/* reading text: about 70 characters per line, headings on the same left edge.
+   Pictures and what belongs to them stay wide and centred. */
+.iceye .text, .chapter > h3, .chapter > .text + .credits { max-width: 31rem; margin-left: auto; margin-right: auto; }
+.chapter > h3, .chapter > .text + .credits { text-align: left; text-wrap: wrap; }
+.chapter > h3 { font-size: 1.6rem; margin-top: 3.2rem; }
+.chapter > h3 + .text { margin-top: .6rem; }
+.chapter figure.wide { margin-top: 2.6rem; }
+.chapter figure.wide + .text { margin-top: 2.2rem; }
+.chapter .chart { margin-top: 4rem; margin-bottom: 4rem; }
+#listki-website .text:not(h3 + .text) { max-width: none; }
+
 /* ---------- phones ---------- */
 
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 860px) {
   /* three titles don't fit side by side: the middle one hangs lower */
   #map-type   { left: 21%; top: 54%; width: 8.4rem; white-space: normal; }
   #map-data    { left: 50%; top: 80%; }
@@ -207,7 +231,9 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 600px) {
   .iceye #name { width: 100%; padding: 0 1.5rem; }
-  .iceye #name .subtitle { font-size: 1.2rem; }
+  .iceye #name .subtitle, .chapter .subtitle { font-size: 1.3rem; }
+  .iceye .hero { height: 78svh; }
+  .chapter .chart { margin-top: 3rem; margin-bottom: 3rem; }
   /* the bar shows 1 2 3 and only the current project's name */
   .where ol { gap: .2rem; }
   .where a { white-space: nowrap; }
@@ -253,7 +279,10 @@ html { scroll-behavior: smooth; }
   .chapter { break-before: page; padding: 0; }
   .chapter figure, .text p, .credits { break-inside: avoid; }
   .chapter h2, .chapter h3, .chapter .subtitle, .count { break-after: avoid; }
-  .iceye .text { margin-top: 1.4rem; }
+  .iceye .text, .chapter > h3, .chapter > .text + .credits { max-width: 150mm; }
+  .iceye .text { margin-top: 1.2rem; }
+  .chapter > h3 { margin-top: 1.8rem; }
+  .chapter figure.wide, .chapter .chart { margin-top: 1.4rem; margin-bottom: 0; }
   .iceye .text p { font-size: 11pt; line-height: 1.5; orphans: 3; widows: 3; }
   .chapter .poster img { max-width: 105mm; }
   .chapter .chart { max-width: 135mm; margin-left: auto; margin-right: auto; }
